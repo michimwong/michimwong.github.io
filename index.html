@@ -93,20 +93,18 @@
     /* Also tried: "Goudy Bookletter 1911", "Fraunces" */
     /* Previous body font: "TeX Gyre Bonum", "Bookman Old Style", Bookman, Georgia, serif */
 
-    --paper:   #FFFFFF;   /* page background (white) */
-    --surface: #FFFFFF;   /* cards, abstract, code blocks (palette off-white: #F6F5F5) */
-    --ink:     #2E2622;   /* main text */
-    --muted:   #6B625E;   /* secondary text (darkened stone) */
-    --accent:  #8A5A36;   /* links (darkened clay, readable on white) */
-    --line:    #E8E4E2;   /* hairline dividers */
+    --paper:     #FFFFFF;   /* page background (white) */
+    --surface:   #FFFFFF;   /* cards, abstract, code blocks */
+    --ink:       #1F2423;   /* main text (near-black) */
+    --muted:     #5D6663;   /* secondary text (grey) */
+    --accent:    #2F6650;   /* links (deep teal, readable on white) */
+    --line:      #E3E9E6;   /* hairline dividers */
 
-    /* palette accents (decorative: borders, section rules, tints) */
-    --clay:    #B78A66;
-    --apricot: #DFAA6C;
-    --sand:    #E2C29F;
-    --mint:    #BDDBCA;
-    --stone:   #AAA2A0;
-    --teal:    #5E9C80;   /* deepened mint, matches the figures */
+    /* teal palette, dark to light (borders, section rules, highlights) */
+    --teal-deep: #2F6650;
+    --teal:      #5E9C80;
+    --teal-soft: #8FC0A9;
+    --mint:      #BDDBCA;
     --maxw:   680px;     /* content width */
   }
 
@@ -132,7 +130,7 @@
     height: 4px;
     width: var(--scroll, 0%);
     background: linear-gradient(90deg,
-      var(--clay) 0%, var(--apricot) 30%, var(--sand) 50%, var(--mint) 72%, var(--stone) 100%);
+      var(--teal-deep) 0%, var(--teal) 35%, var(--teal-soft) 70%, var(--mint) 100%);
     background-size: 100vw 100%;
     background-repeat: no-repeat;
     z-index: 50;
@@ -221,10 +219,6 @@
     padding-bottom: .5rem;
     border-bottom: 2px solid var(--sec, var(--line));
   }
-  .section-head .mono {
-    color: color-mix(in srgb, var(--sec, var(--muted)) 55%, var(--ink));
-    font-weight: 600;
-  }
   .section-head h2 {
     font-size: 1.15rem;
     font-weight: 600;
@@ -248,7 +242,7 @@
     width: 44px;
     height: 44px;
     object-fit: contain;
-    border: 2px solid var(--sand);
+    border: 2px solid var(--teal-soft);
     border-radius: 9px;
     background: #fff;
     padding: 5px;
@@ -272,30 +266,7 @@
 
   .more-link { display: inline-block; margin-top: 1.25rem; }
 
-  /* -------- Writing banner -------- */
-  .writing-banner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .5rem;
-    padding: 1.4rem 1.6rem;
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--apricot);
-    border-radius: 12px;
-    color: inherit;
-    border-bottom: none;
-    background: linear-gradient(120deg,
-      color-mix(in srgb, var(--apricot) 16%, var(--paper)) 0%,
-      color-mix(in srgb, var(--sand) 12%, var(--paper)) 50%,
-      color-mix(in srgb, var(--mint) 16%, var(--paper)) 100%);
-    transition: transform .15s ease, border-color .15s ease;
-  }
-  .writing-group { margin-top: 2.5rem; }
-  .writing-banner + .writing-banner { margin-top: .9rem; }
-  .writing-banner:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .writing-banner .b-title { display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: .2rem; }
-  .writing-banner .b-desc { display: block; color: var(--muted); font-size: .95rem; }
-  .writing-banner .b-cta { margin-top: .5rem; color: var(--accent); font-weight: 600; }
+  .writing-group { margin-top: 2rem; border-top: 1px solid var(--line); }
 
   /* -------- About preview -------- */
   .about-preview p { margin-bottom: 1rem; }
@@ -378,7 +349,7 @@
   a.xref:hover { border-bottom: 1px solid var(--accent); }
   figure[id], .table-wrap[id] { scroll-margin-top: 2rem; }
   figure:target img, .table-wrap:target table {
-    outline: 3px solid color-mix(in srgb, var(--apricot) 45%, transparent);
+    outline: 3px solid color-mix(in srgb, var(--teal) 45%, transparent);
     outline-offset: 6px;
   }
 
@@ -407,7 +378,6 @@
   <!-- ======================= ABOUT PREVIEW ======================= -->
   <section class="about-preview">
     <div class="section-head" style="--sec: var(--mint);">
-      <span class="mono">01</span>
       <h2>About</h2>
     </div>
 
@@ -429,8 +399,7 @@
 
   <!-- ======================= EXPERIENCE PREVIEW ======================= -->
   <section>
-    <div class="section-head" style="--sec: var(--apricot);">
-      <span class="mono">02</span>
+    <div class="section-head" style="--sec: var(--teal);">
       <h2>Experience</h2>
     </div>
 
@@ -493,8 +462,7 @@
 
   <!-- ======================= PROJECTS & WRITING ======================= -->
   <section>
-    <div class="section-head" style="--sec: var(--clay);">
-      <span class="mono">03</span>
+    <div class="section-head" style="--sec: var(--teal-deep);">
       <h2>Projects &amp; Writing</h2>
     </div>
 
@@ -525,23 +493,16 @@
 
     <a class="more-link mono" href="projects/">See all projects →</a>
 
-    <!-- Writing blocks, kept on their own within this section -->
+    <!-- Writing, kept on its own within this section -->
     <div class="writing-group">
-      <a class="writing-banner" href="projects/#writing">
-        <span class="b-text">
-          <span class="b-title">MoAD Journal</span>
-          <span class="b-desc">Pieces written for the MoAD Journal as a
-            Smithsonian Leadership for Change intern</span>
-        </span>
-        <span class="b-cta mono">Read essays →</span>
+      <a class="proj-row" href="projects/#writing">
+        <span class="role">MoAD Journal</span>
+        <span class="desc">Pieces written for the MoAD Journal as a Smithsonian Leadership for Change intern</span>
       </a>
 
-      <a class="writing-banner" href="projects/#essays">
-        <span class="b-text">
-          <span class="b-title">Essays</span>
-          <span class="b-desc">Essays on art, film, and culture</span>
-        </span>
-        <span class="b-cta mono">Read essays →</span>
+      <a class="proj-row" href="projects/#essays">
+        <span class="role">Essays</span>
+        <span class="desc">Essays on art, film, and culture</span>
       </a>
     </div>
   </section>

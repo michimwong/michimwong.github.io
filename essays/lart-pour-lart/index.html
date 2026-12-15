@@ -92,23 +92,21 @@
     /* Also tried: "Goudy Bookletter 1911", "Fraunces" */
     /* Previous body font: "TeX Gyre Bonum", "Bookman Old Style", Bookman, Georgia, serif */
 
-    --paper:   #FFFFFF;   /* page background (white) */
-    --surface: #FFFFFF;   /* cards, abstract, code blocks (palette off-white: #F6F5F5) */
-    --ink:     #2E2622;   /* main text */
-    --muted:   #6B625E;   /* secondary text (darkened stone) */
-    --accent:  #8A5A36;   /* links (darkened clay, readable on white) */
-    --line:    #E8E4E2;   /* hairline dividers */
+    --paper:     #FFFFFF;   /* page background (white) */
+    --surface:   #FFFFFF;   /* cards, abstract, code blocks */
+    --ink:       #1F2423;   /* main text (near-black) */
+    --muted:     #5D6663;   /* secondary text (grey) */
+    --accent:    #2F6650;   /* links (deep teal, readable on white) */
+    --line:      #E3E9E6;   /* hairline dividers */
 
-    /* palette accents (decorative: borders, section rules, tints) */
-    --clay:    #B78A66;
-    --apricot: #DFAA6C;
-    --sand:    #E2C29F;
-    --mint:    #BDDBCA;
-    --stone:   #AAA2A0;
-    --teal:    #5E9C80;   /* deepened mint, matches the figures */
+    /* teal palette, dark to light (borders, section rules, highlights) */
+    --teal-deep: #2F6650;
+    --teal:      #5E9C80;
+    --teal-soft: #8FC0A9;
+    --mint:      #BDDBCA;
     --maxw:   680px;
 
-    --sec:    var(--stone);
+    --sec:    var(--teal-soft);
   }
 
   * { box-sizing: border-box; }
@@ -131,7 +129,7 @@
     height: 4px;
     width: var(--scroll, 0%);
     background: linear-gradient(90deg,
-      var(--clay) 0%, var(--apricot) 30%, var(--sand) 50%, var(--mint) 72%, var(--stone) 100%);
+      var(--teal-deep) 0%, var(--teal) 35%, var(--teal-soft) 70%, var(--mint) 100%);
     background-size: 100vw 100%;
     background-repeat: no-repeat;
     z-index: 50;
@@ -190,7 +188,7 @@
   article blockquote {
     margin: 1.8rem 0;
     padding: .3rem 0 .3rem 1.2rem;
-    border-left: 3px solid var(--sec, var(--sand));
+    border-left: 3px solid var(--sec, var(--teal-soft));
     color: var(--muted);
     font-size: .96rem;
   }
@@ -207,8 +205,8 @@
     align-items: center;
     justify-content: center;
     aspect-ratio: 4 / 3;
-    background: color-mix(in srgb, var(--sand) 28%, var(--paper));
-    border: 1px dashed color-mix(in srgb, var(--sand) 70%, var(--ink));
+    background: color-mix(in srgb, var(--teal-soft) 28%, var(--paper));
+    border: 1px dashed color-mix(in srgb, var(--teal-soft) 70%, var(--ink));
     border-radius: 8px;
     color: var(--muted);
     font-size: .85rem;
@@ -292,7 +290,7 @@
   a.xref:hover { border-bottom: 1px solid var(--accent); }
   figure[id], .table-wrap[id] { scroll-margin-top: 2rem; }
   figure:target img, .table-wrap:target table {
-    outline: 3px solid color-mix(in srgb, var(--apricot) 45%, transparent);
+    outline: 3px solid color-mix(in srgb, var(--teal) 45%, transparent);
     outline-offset: 6px;
   }
 
